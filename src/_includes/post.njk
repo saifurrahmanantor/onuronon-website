@@ -1,0 +1,19 @@
+---
+layout: base.njk
+---
+    <main>
+      <article class="article-page" aria-label="{{ title }}">
+        <div class="wrap article-wrap">
+          <a class="article-back" href="/#writings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H5m6 7-7-7 7-7"/></svg> সব লেখায় ফিরুন</a>
+          <div class="article-tagrow"><span class="tag {{ topic | topicTagClass }}">{{ topic }}</span></div>
+          {% if poster %}<figure class="article-poster"><img src="{{ poster }}" alt="‘{{ title }}’ লেখাটির পোস্টার" /></figure>{% endif %}
+          <div class="article-body">
+            <h2>{{ title }}</h2>
+            {% if subtitle %}<p class="rmeta" style="border-bottom:none; padding-bottom:0; margin-bottom:6px">{{ subtitle }}</p>{% endif %}
+            <p class="rmeta">{{ author }}{% if author_info %} · {{ author_info }}{% endif %} · {{ date | banglaDate }} · বিষয়: {{ topic }}</p>
+            {{ content | safe }}
+          </div>
+          <div class="article-footer-nav"><a class="article-back" href="/#writings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H5m6 7-7-7 7-7"/></svg> সব লেখায় ফিরুন</a></div>
+        </div>
+      </article>
+    </main>
