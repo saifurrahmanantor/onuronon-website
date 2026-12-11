@@ -358,13 +358,43 @@ title: অনুরণন — বিজ্ঞান, দর্শন ও ভা�
               ফেসবুক পেজ
             </a>
           </p>
-          <div class="join-form">
+          <form class="join-form" id="joinForm" name="join" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="join">
+            <p hidden><label>এই ঘরটি খালি রাখুন <input name="bot-field"></label></p>
             <h3>যুক্ত হওয়ার আগ্রহ জানান</h3>
-            <p style="margin-top:18px">
-              <a class="btn btn-brand" href="https://forms.gle/hNvRrbEnSmcgjEfC7" target="_blank" rel="noopener">Google Form পূরণ করুন</a>
-            </p>
-            <p class="form-note">ফর্মের লিংক: forms.gle/hNvRrbEnSmcgjEfC7</p>
-          </div>
+            <div class="field">
+              <label for="join-name">নাম</label>
+              <input id="join-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="join-institution">প্রতিষ্ঠান / জায়গা</label>
+              <input id="join-institution" name="institution" type="text" required>
+            </div>
+            <div class="field">
+              <label for="join-whatsapp">WhatsApp নম্বর</label>
+              <input id="join-whatsapp" name="whatsapp" type="tel" autocomplete="tel" required>
+            </div>
+            <div class="field">
+              <label for="join-email">ইমেইল <span class="optional">(ঐচ্ছিক)</span></label>
+              <input id="join-email" name="email" type="email" autocomplete="email">
+            </div>
+            <div class="field">
+              <span class="field-label" id="join-activities-label">কোন কার্যক্রমে আগ্রহী?</span>
+              <div class="check-group" role="group" aria-labelledby="join-activities-label">
+                <label class="check"><input type="checkbox" name="activities" value="পাঠচক্র"> পাঠচক্র</label>
+                <label class="check"><input type="checkbox" name="activities" value="আলোচনা সেমিনার"> আলোচনা সেমিনার</label>
+                <label class="check"><input type="checkbox" name="activities" value="লেখালেখি"> লেখালেখি</label>
+                <label class="check"><input type="checkbox" name="activities" value="সবগুলোতেই"> সবগুলোতেই</label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="join-message">কিছু বলতে চান? <span class="optional">(ঐচ্ছিক)</span></label>
+              <textarea id="join-message" name="message"></textarea>
+            </div>
+            <button class="btn btn-brand" type="submit">জমা দিন</button>
+            <p class="form-status" id="joinStatus" role="status" hidden></p>
+            <p class="form-note">অথবা সরাসরি ইমেইল করুন: <a href="mailto:onuronondu.bd@gmail.com">onuronondu.bd@gmail.com</a></p>
+          </form>
         </div>
       </section>
     </main>
