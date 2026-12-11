@@ -49,3 +49,35 @@
     });
   }
 })();
+
+// Join form (Netlify Forms) — submit without leaving the page
+(function () {
+  var form = document.getElementById('joinForm');
+  if (!form) return;
+  var status = document.getElementById('joinStatus');
+  var btn = form.querySelector('button[type="submit"]');
+  function show(msg, ok) {
+    if (!status) return;
+    status.textContent = msg;
+    status.className = 'form-status ' + (ok ? 'success' : 'error');
+    status.hidden = false;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = new URLSearchParams(new FormData(form)).toString();
+    if (btn) { btn.disabled = true; btn.textContent = 'পাঠানো হচ্ছে…'; }
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: data
+    }).then(function (res) {
+      if (!res.ok) throw new Error('submit failed');
+      form.reset();
+      show('ধন্যবাদ! আপনার তথ্য আমাদের কাছে পৌঁছেছে।', true);
+    }).catch(function () {
+      show('দুঃখিত, তথ্য পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন, অথবা onuronondu.bd@gmail.com-এ ইমেইল করুন।', false);
+    }).finally(function () {
+      if (btn) { btn.disabled = false; btn.textContent = 'জমা দিন'; }
+    });
+  });
+})();
